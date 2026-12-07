@@ -12,7 +12,8 @@ const SITE = {
   xHandle: "@Giyu__n",
   niconico: "https://www.nicovideo.jp/user/139955480",
   youtube: "",   // 作ったら入れる
-  mail: ""       // 作ったら入れる
+  mail: "",      // 作ったら入れる
+  featured: "travelia"   // トップページに大きく出す曲（SONGS の key）。空にすると最新曲
 };
 
 /* 曲（公開が古い順） */
@@ -39,6 +40,7 @@ const SONGS = [
     nico: "sm46696743",
     youtube: "",
     image: "assets/travelia.webp",
+    focus: "38% 50%",   // トップで画像のどこを中心に見せるか（横 縦）
     text: "小さな頃から『トラベリア』になることを夢見る、一人の少女の物語。",
     note: "",
     mv: ""

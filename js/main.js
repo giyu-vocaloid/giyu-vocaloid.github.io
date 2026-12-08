@@ -66,7 +66,7 @@ R.home = () => {
     <div class="hero__in pad">
       <div><h1 class="hero__name">Giyu</h1>
         <div class="hero__sub"><span class="mono">Vocaloid P</span><p>作詞・作曲・編曲・MV</p></div></div>
-      <a class="latest" href="${songURL(L)}"><span class="mono">${tag} — ${esc(L.date)}</span><b>${esc(L.title)} ${AR}</b></a>
+      <a class="latest" href="${L.youtube ? `https://youtu.be/${esc(L.youtube)}` : nico(L)}" target="_blank" rel="noopener" aria-label="${esc(L.title)}を${L.youtube ? "YouTube" : "ニコニコ動画"}で再生"><span class="mono">${tag} — ${esc(L.date)}</span><b>${esc(L.title)} ${AR}</b></a>
     </div>
   </section>
   <div class="ticker" aria-hidden="true"><div>${Array(2).fill(NEW.map(s => `<span>${esc(s.title)} / ${esc(s.vocal)}</span><i>✦</i>`).join("")).join("")}</div></div>

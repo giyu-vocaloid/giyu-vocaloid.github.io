@@ -111,7 +111,7 @@ R.song = () => {
     <div class="player">${player}</div>
   </section>
   <section class="song-info pad">
-    <div class="rv"><p>${esc(s.text)}</p></div>
+    <div class="rv">${s.text ? `<p>${esc(s.text)}</p>` : ""}</div>
     <div class="rv">
       <dl class="data"><dt class="mono">Release</dt><dd>${esc(s.date)}</dd><dt class="mono">Vocal</dt><dd>${esc(s.vocal)}</dd>
       <dt class="mono">Music</dt><dd>Giyu</dd>${s.mv ? `<dt class="mono">Movie</dt><dd>${esc(s.mv)}</dd>` : ""}${s.note ? `<dt class="mono">Note</dt><dd>${esc(s.note)}</dd>` : ""}</dl>

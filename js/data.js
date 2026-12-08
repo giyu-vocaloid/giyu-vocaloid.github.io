@@ -27,7 +27,7 @@ const SONGS = [
     nico: "sm45312084",
     youtube: "",
     image: "assets/natsu-to-kaeriyume.webp",
-    text: "夏の終わりの、儚さを描いた曲。",
+    text: "",
     note: "ボカコレ2025夏ルーキー 62位",
     mv: ""
   },

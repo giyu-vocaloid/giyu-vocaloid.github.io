@@ -52,7 +52,6 @@ const head = (n, label, word, sub, extra = "") => `
   <h2 class="giant">${word}</h2></div><div>${sub ? `<p class="sec__sub">${sub}</p>` : ""}${extra}</div></div>`;
 const pageHead = (n, label, word, sub) => `<section class="ph-head pad"><div class="sec__label mono"><span class="num">${n}</span><span>${label}</span></div><h1 class="giant">${word}</h1>${sub ? `<p>${sub}</p>` : ""}</section>`;
 const yen = n => "¥" + (Math.round(n / 1000) * 1000).toLocaleString("ja-JP");
-const fromPrice = t => `<span>${yen(t.price.full)}〜</span>`;
 
 /* ---------- ページ ---------- */
 const R = {};
@@ -79,8 +78,8 @@ R.home = () => {
   <section class="sec dark pad">
     ${head("002", "Request", "Request", "楽曲制作・MV制作のご依頼を受け付けています。")}
     <div class="about rv">
-      <div><ul class="rows">${ESTIMATE.parts.map(t => `<li><b>${esc(t.name)}</b>${fromPrice(t)}</li>`).join("")}</ul><p class="mono" style="margin-top:12px;color:var(--mute)">フル尺・通常納期の目安</p></div>
-      <div><p style="font-weight:600">作詞・作曲・編曲・MVを組み合わせて、ご依頼ページで目安の金額を出せます。</p>
+      <div><ul class="rows">${ESTIMATE.parts.map(t => `<li><b>${esc(t.name)}</b><span class="mono">${({ lyrics: "Lyrics", compose: "Music", arrange: "Arrange", mv: "Movie" })[t.id] || ""}</span></li>`).join("")}</ul></div>
+      <div><p style="font-weight:600">作詞・作曲・編曲・MVを組み合わせてご依頼いただけます。内容や納期はご依頼ページをご覧ください。</p>
       ${REQUEST.open ? '<p class="status"><i></i>受付中</p>' : ""}
       <p style="margin-top:28px"><a class="more" href="request.html">Request ${AR}</a></p></div>
     </div>

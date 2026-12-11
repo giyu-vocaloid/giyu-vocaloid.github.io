@@ -219,6 +219,7 @@ a:hover .arrow{transform:translate(3px,-3px)}
 .ft ul a{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
 .ft ul a:hover{opacity:1}
 .ft__name{font-family:var(--f-dis);font-weight:800;font-size:clamp(110px,30vw,440px);line-height:.78;letter-spacing:-.07em;margin:clamp(30px,5vw,60px) 0 0 -.05em;color:transparent;-webkit-text-stroke:1px rgba(238,236,229,.28)}
+.ft__name span{margin-inline:.03em}  /* i・y・u の線が重ならないように y の両側だけ少し空ける */
 .ft__bottom{display:flex;justify-content:space-between;gap:16px;margin-top:24px;color:var(--mute)}
 
 /* ---------- 出てくる動き ---------- */

@@ -28,7 +28,7 @@ B.insertAdjacentHTML("beforeend", `
     <ul>${[["index.html", "Top"], ...NAV.map(n => [n[1], n[2]])].map(([h, t]) => `<li><a href="${ROOT}${h}">${t}</a></li>`).join("")}
       <li><a href="${SITE.x}" target="_blank" rel="noopener">X ↗</a></li><li><a href="${SITE.niconico}" target="_blank" rel="noopener">niconico ↗</a></li></ul>
   </div>
-  <div class="ft__name" aria-hidden="true">Giyu</div>
+  <div class="ft__name" aria-hidden="true">Gi<span>y</span>u</div>
   <div class="ft__bottom mono"><span>© ${new Date().getFullYear()} Giyu</span><span>${SONGS.length} works</span></div>
 </footer>`);
 

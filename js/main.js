@@ -98,7 +98,7 @@ R.works = () => {
 
 R.song = () => {
   const i = ALL.findIndex(s => s.key === CFG.dataset.song), s = ALL[i]; if (!s) return;
-  document.title = `${s.title} | Giyu`;
+  document.title = `${s.title} | Giyu（ボカロP）`;
   const prev = ALL[i - 1], next = ALL[i + 1];
   const watch = s.youtube ? `https://youtu.be/${esc(s.youtube)}` : nico(s);
   const player = `<img src="${esc(src(s.image))}" alt="${esc(s.title)}">

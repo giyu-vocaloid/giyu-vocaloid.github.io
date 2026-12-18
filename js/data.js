@@ -93,7 +93,7 @@ const ESTIMATE = {
      voices: ボカロ歌唱（調声込み）／ guide: 仮歌を希望した場合（add の金額を足す＝マイナスで値引き） */
   vocal: {
     voices: ["初音ミク", "花隈千冬", "重音テト"],
-    guide: { name: "仮歌", sub: "ハモリまで", add: -3000 }
+    guide: { name: "仮歌", add: -3000 }
   },
   length: [
     { id: "short", name: "ショート", sub: "約2分まで" },

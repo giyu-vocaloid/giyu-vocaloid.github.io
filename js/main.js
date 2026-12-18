@@ -186,7 +186,7 @@ function estimator(el) {
       ${row("ご依頼の内容", (E.bundle ? btn("bundle", "1", E.bundle.name, E.bundle.sub, E.bundle.ids.every(id => st.parts.has(id))) + '<span class="est__sep" aria-hidden="true"></span>' : "") + E.parts.map(p => btn("part", p.id, p.name, "", st.parts.has(p.id))).join(""), "複数選べます")}
       ${E.vocal ? (() => { const mus = !!(r && r.has.music), G = E.vocal.guide;
         return row("使用ボーカル", E.vocal.voices.map((v, i) => btn("voice", i, v, "", mus && i === st.voice, !mus)).join("")
-             + (G ? '<span class="est__sep" aria-hidden="true"></span>' + btn("voice", "g", G.name, G.sub + "・" + signYen(G.add), mus && st.voice === "g", !mus) : ""), "作詞・作曲・編曲を選ぶと選べます", mus ? null : true); })() : ""}
+             + (G ? '<span class="est__sep" aria-hidden="true"></span>' + btn("voice", "g", G.name, (G.sub ? G.sub + "・" : "") + signYen(G.add), mus && st.voice === "g", !mus) : ""), "作詞・作曲・編曲を選ぶと選べます", mus ? null : true); })() : ""}
       ${row("曲の長さ", E.length.map(x => btn("len", x.id, x.name, x.sub, x.id === st.len)).join(""))}
       ${row("納期", E.schedule.map((x, i) => btn("sch", i, x.name, x.closed ? "現在受付停止中" : x.sub, i === st.sch, x.closed)).join(""))}
       ${row("用途", E.use.map((x, i) => btn("use", i, x.name, "", i === st.use)).join(""))}
@@ -197,7 +197,7 @@ function estimator(el) {
         <div class="est__total"><span class="mono">目安</span><output>${yen(r.total)}<small>〜</small></output></div>
         <ul class="est__break">
           ${r.parts.map(p => `<li><span>${esc(p.name)}（${esc(len.name)}）</span><span class="mono">${yen(p.price[st.len])}</span></li>`).join("")}
-          ${r.has.music && E.vocal ? (r.guide ? `<li><span>仮歌（ハモリまで）</span><span class="mono">${signYen(r.vocalPrice)}</span></li>` : `<li><span>ボカロ歌唱（${esc(E.vocal.voices[st.voice])}）</span><span class="mono">込み</span></li>`) : ""}
+          ${r.has.music && E.vocal ? (r.guide ? `<li><span>仮歌</span><span class="mono">${signYen(r.vocalPrice)}</span></li>` : `<li><span>ボカロ歌唱（${esc(E.vocal.voices[st.voice])}）</span><span class="mono">込み</span></li>`) : ""}
           ${r.rush ? `<li><span>お急ぎ料金</span><span class="mono">+${yen(r.rush)}</span></li>` : ""}
           ${r.biz ? `<li><span>企業・商用</span><span class="mono">+${yen(r.biz)}</span></li>` : ""}
           ${r.opts.map(o => `<li><span>${esc(o.name)}</span><span class="mono">${o.add ? "+" + yen(o.add) : "無料"}</span></li>`).join("")}
@@ -207,7 +207,7 @@ function estimator(el) {
       </div>` : `<p class="est__hint">作詞・作曲・編曲・MVから、ひとつ以上選んでください。</p>`}`;
     const cp = $("#estCopy", el);
     if (cp) cp.onclick = () => copy(["Giyuさん、ご依頼の相談です。", "",
-      `・内容：${r.parts.map(p => p.name).join("・")}`, ...(r.has.music && E.vocal ? [`・使用ボーカル：${r.guide ? "仮歌（ハモリまで）" : E.vocal.voices[st.voice]}`] : []), `・曲の長さ：${len.name}（${len.sub}）`, `・納期：${r.s.name}（${r.s.sub}）`, `・用途：${r.u.name}`,
+      `・内容：${r.parts.map(p => p.name).join("・")}`, ...(r.has.music && E.vocal ? [`・使用ボーカル：${r.guide ? "仮歌" : E.vocal.voices[st.voice]}`] : []), `・曲の長さ：${len.name}（${len.sub}）`, `・納期：${r.s.name}（${r.s.sub}）`, `・用途：${r.u.name}`,
       `・オプション：${r.opts.map(o => o.name).join("、") || "なし"}`, `・サイトの目安：${yen(r.total)}〜`, "", "（曲の内容・参考曲・投稿予定日など）"].join("\n"),
       "コピーしました。DMに貼り付けてください");
   };

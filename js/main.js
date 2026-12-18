@@ -52,6 +52,7 @@ const head = (n, label, word, sub, extra = "") => `
   <h2 class="giant">${word}</h2></div><div>${sub ? `<p class="sec__sub">${sub}</p>` : ""}${extra}</div></div>`;
 const pageHead = (n, label, word, sub) => `<section class="ph-head pad"><div class="sec__label mono"><span class="num">${n}</span><span>${label}</span></div><h1 class="giant">${word}</h1>${sub ? `<p>${sub}</p>` : ""}</section>`;
 const yen = n => "¥" + (Math.round(n / 1000) * 1000).toLocaleString("ja-JP");
+const signYen = n => (n < 0 ? "−" : "+") + yen(Math.abs(n));
 
 /* ---------- ページ ---------- */
 const R = {};
@@ -163,29 +164,29 @@ R.contact = () => {
 };
 
 function estimator(el) {
-  const E = ESTIMATE, st = { parts: new Set(["compose", "arrange"]), len: "full", sch: 0, use: 0, opt: new Set(), vocal: "guide", voice: 0 };
+  const E = ESTIMATE, st = { parts: new Set(["compose", "arrange"]), len: "full", sch: 0, use: 0, opt: new Set(), voice: 0 };   // voice: 0〜 = ボカロの番号, "g" = 仮歌
   const btn = (k, v, name, sub, on, closed) =>
     `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${on}" ${closed ? "disabled" : ""}>${esc(name)}${sub ? `<small>${esc(sub)}</small>` : ""}</button>`;
   const row = (label, inner, note = "", off = false) => `<div class="est__row${off ? " est__row--off" : ""}" ${off ? 'aria-disabled="true"' : ""}><span class="est__lb">${label}${note ? `<small${off === null ? ' style="visibility:hidden"' : ""}>${note}</small>` : ""}</span><div class="est__opts">${inner}</div></div>`;
   const calc = () => {
     const parts = E.parts.filter(p => st.parts.has(p.id)); if (!parts.length) return null;
     const has = { music: parts.some(p => p.kind === "music"), mv: parts.some(p => p.kind === "mv") };
-    const V = E.vocal, sing = !!(V && has.music && st.vocal === "sing");
-    const vocalPrice = sing ? V.sing.price[st.len] : 0;
+    const V = E.vocal, guide = !!(V && has.music && st.voice === "g");
+    const vocalPrice = guide ? V.guide.add : 0;
     const base = parts.reduce((a, p) => a + p.price[st.len], 0) + vocalPrice;
     const s = E.schedule[st.sch], u = E.use[st.use];
     const rush = base * (s.rate - 1), biz = (base + rush) * (u.rate - 1);
     const opts = E.options.filter((o, i) => st.opt.has(i) && has[o.for]);
     const add = opts.reduce((a, o) => a + o.add, 0);
-    return { parts, has, base, s, u, rush, biz, opts, sing, vocalPrice, total: base + rush + biz + add };
+    return { parts, has, base, s, u, rush, biz, opts, guide, vocalPrice, total: base + rush + biz + add };
   };
   const draw = () => {
     const r = calc(), len = E.length.find(x => x.id === st.len);
     el.innerHTML = `
       ${row("ご依頼の内容", (E.bundle ? btn("bundle", "1", E.bundle.name, E.bundle.sub, E.bundle.ids.every(id => st.parts.has(id))) + '<span class="est__sep" aria-hidden="true"></span>' : "") + E.parts.map(p => btn("part", p.id, p.name, "", st.parts.has(p.id))).join(""), "複数選べます")}
-      ${E.vocal ? (() => { const mus = !!(r && r.has.music), sing = !!(r && r.sing);
-        return row("歌", btn("vocal", "guide", E.vocal.guide.name, E.vocal.guide.sub, mus && st.vocal === "guide", !mus) + btn("vocal", "sing", E.vocal.sing.name, E.vocal.sing.sub + "・+" + yen(E.vocal.sing.price[st.len]), mus && st.vocal === "sing", !mus), "作詞・作曲・編曲を選ぶと選べます", mus ? null : true)
-             + row("使用ボーカル", E.vocal.voices.map((v, i) => btn("voice", i, v, "", sing && i === st.voice, !sing)).join(""), "ボカロ歌唱を選ぶと選べます", sing ? null : true); })() : ""}
+      ${E.vocal ? (() => { const mus = !!(r && r.has.music), G = E.vocal.guide;
+        return row("使用ボーカル", E.vocal.voices.map((v, i) => btn("voice", i, v, "", mus && i === st.voice, !mus)).join("")
+             + (G ? '<span class="est__sep" aria-hidden="true"></span>' + btn("voice", "g", G.name, G.sub + "・" + signYen(G.add), mus && st.voice === "g", !mus) : ""), "作詞・作曲・編曲を選ぶと選べます", mus ? null : true); })() : ""}
       ${row("曲の長さ", E.length.map(x => btn("len", x.id, x.name, x.sub, x.id === st.len)).join(""))}
       ${row("納期", E.schedule.map((x, i) => btn("sch", i, x.name, x.closed ? "現在受付停止中" : x.sub, i === st.sch, x.closed)).join(""))}
       ${row("用途", E.use.map((x, i) => btn("use", i, x.name, "", i === st.use)).join(""))}
@@ -196,7 +197,7 @@ function estimator(el) {
         <div class="est__total"><span class="mono">目安</span><output>${yen(r.total)}<small>〜</small></output></div>
         <ul class="est__break">
           ${r.parts.map(p => `<li><span>${esc(p.name)}（${esc(len.name)}）</span><span class="mono">${yen(p.price[st.len])}</span></li>`).join("")}
-          ${r.has.music && E.vocal ? (r.sing ? `<li><span>ボカロ歌唱（${esc(E.vocal.voices[st.voice])}）</span><span class="mono">${yen(r.vocalPrice)}</span></li>` : `<li><span>仮歌（ハモリまで）</span><span class="mono">無料</span></li>`) : ""}
+          ${r.has.music && E.vocal ? (r.guide ? `<li><span>仮歌（ハモリまで）</span><span class="mono">${signYen(r.vocalPrice)}</span></li>` : `<li><span>ボカロ歌唱（${esc(E.vocal.voices[st.voice])}）</span><span class="mono">込み</span></li>`) : ""}
           ${r.rush ? `<li><span>お急ぎ料金</span><span class="mono">+${yen(r.rush)}</span></li>` : ""}
           ${r.biz ? `<li><span>企業・商用</span><span class="mono">+${yen(r.biz)}</span></li>` : ""}
           ${r.opts.map(o => `<li><span>${esc(o.name)}</span><span class="mono">${o.add ? "+" + yen(o.add) : "無料"}</span></li>`).join("")}
@@ -206,7 +207,7 @@ function estimator(el) {
       </div>` : `<p class="est__hint">作詞・作曲・編曲・MVから、ひとつ以上選んでください。</p>`}`;
     const cp = $("#estCopy", el);
     if (cp) cp.onclick = () => copy(["Giyuさん、ご依頼の相談です。", "",
-      `・内容：${r.parts.map(p => p.name).join("・")}`, ...(r.has.music && E.vocal ? [`・歌：${r.sing ? `ボカロ歌唱（${E.vocal.voices[st.voice]}）` : "仮歌のみ（ハモリまで）"}`] : []), `・曲の長さ：${len.name}（${len.sub}）`, `・納期：${r.s.name}（${r.s.sub}）`, `・用途：${r.u.name}`,
+      `・内容：${r.parts.map(p => p.name).join("・")}`, ...(r.has.music && E.vocal ? [`・使用ボーカル：${r.guide ? "仮歌（ハモリまで）" : E.vocal.voices[st.voice]}`] : []), `・曲の長さ：${len.name}（${len.sub}）`, `・納期：${r.s.name}（${r.s.sub}）`, `・用途：${r.u.name}`,
       `・オプション：${r.opts.map(o => o.name).join("、") || "なし"}`, `・サイトの目安：${yen(r.total)}〜`, "", "（曲の内容・参考曲・投稿予定日など）"].join("\n"),
       "コピーしました。DMに貼り付けてください");
   };
@@ -216,7 +217,7 @@ function estimator(el) {
     if (k === "part") st.parts.has(v) ? st.parts.delete(v) : st.parts.add(v);
     else if (k === "bundle") { const all = E.bundle.ids.every(id => st.parts.has(id)); E.bundle.ids.forEach(id => all ? st.parts.delete(id) : st.parts.add(id)); }
     else if (k === "opt") { const n = +v; st.opt.has(n) ? st.opt.delete(n) : st.opt.add(n); }
-    else if (k === "vocal") st.vocal = v; else if (k === "voice") st.voice = +v;
+    else if (k === "voice") st.voice = v === "g" ? "g" : +v;
     else if (k === "len") st.len = v; else if (k === "sch") st.sch = +v; else if (k === "use") st.use = +v;
     draw();
   });

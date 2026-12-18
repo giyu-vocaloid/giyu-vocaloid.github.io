@@ -89,11 +89,11 @@ const ESTIMATE = {
     { id: "arrange", name: "編曲", kind: "music", price: { short: 8000,  full: 15000 } },
     { id: "mv",      name: "MV",   kind: "mv",    price: { short: 15000, full: 30000 } }
   ],
-  /* 歌（作詞・作曲・編曲のどれかを選んだときに出ます） */
+  /* 使用ボーカル（作詞・作曲・編曲のどれかを選んだときに選べます）
+     voices: ボカロ歌唱（調声込み）／ guide: 仮歌を希望した場合（add の金額を足す＝マイナスで値引き） */
   vocal: {
-    guide: { name: "仮歌のみ", sub: "無料・ハモリまで" },
-    sing:  { name: "ボカロ歌唱", sub: "調声込み", price: { short: 5000, full: 10000 } },
-    voices: ["初音ミク", "花隈千冬", "重音テト"]
+    voices: ["初音ミク", "花隈千冬", "重音テト"],
+    guide: { name: "仮歌", sub: "ハモリまで", add: -3000 }
   },
   length: [
     { id: "short", name: "ショート", sub: "約2分まで" },
@@ -110,7 +110,7 @@ const ESTIMATE = {
   ],
   options: [
     { name: "オフボーカル音源（inst）", add: 0,    for: "music" },
-    { name: "パラデータ",       add: 5000, for: "music" },
+    { name: "パラデータ",       add: 1000, for: "music" },
     { name: "ショート動画版",   add: 5000, for: "mv" }
   ]
 };

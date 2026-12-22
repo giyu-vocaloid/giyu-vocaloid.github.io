@@ -54,6 +54,11 @@ const pageHead = (n, label, word, sub) => `<section class="ph-head pad"><div cla
 const yen = n => "¥" + (Math.round(n / 1000) * 1000).toLocaleString("ja-JP");
 const signYen = n => (n < 0 ? "−" : "+") + yen(Math.abs(n));
 
+const newsHTML = () => typeof NEWS === "undefined" || !NEWS.length ? "" : `
+  <section class="news pad rv" aria-label="お知らせ"><div class="news__lb mono"><span class="num">News</span><span>お知らせ</span></div>
+    <ul>${NEWS.slice(0, 3).map(n => { const t = `<time class="mono">${esc(n.date)}</time><b>${esc(n.text)}</b>`;
+      return `<li>${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener">${t}${AR}</a>` : `<span>${t}</span>`}</li>`; }).join("")}</ul></section>`;
+
 /* ---------- ページ ---------- */
 const R = {};
 
@@ -70,7 +75,7 @@ R.home = () => {
     </div>
   </section>
   <div class="ticker" aria-hidden="true"><div>${Array(2).fill(NEW.map(s => `<span>${esc(s.title)} / ${esc(s.vocal)}</span><i>✦</i>`).join("")).join("")}</div></div>
-
+${newsHTML()}
   <section class="sec pad">
     ${head("001", "Works", "Works", "", `<a class="more" href="works.html">View all ${AR}</a>`)}
     <div class="feature">${work(NEW[0], true)}<div class="col">${NEW.slice(1, 3).map(s => work(s)).join("")}</div></div>

@@ -11,10 +11,16 @@ const SITE = {
   x: "https://x.com/Giyu__n",
   xHandle: "@Giyu__n",
   niconico: "https://www.nicovideo.jp/user/139955480",
-  youtube: "",   // 作ったら入れる
+  youtube: "https://www.youtube.com/@Giyu_music",
   mail: "",      // 作ったら入れる
   featured: "travelia"   // トップページに大きく出す曲（SONGS の key）。空にすると最新曲
 };
+
+/* お知らせ（新しい順。トップページに上から3件まで出ます）
+   url を入れるとリンクになります（空ならリンクなし） */
+const NEWS = [
+  { date: "2026.12.22", text: "YouTubeチャンネルを開設いたしました！", url: "https://www.youtube.com/@Giyu_music" }
+];
 
 /* 曲（公開が古い順） */
 const SONGS = [

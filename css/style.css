@@ -229,3 +229,14 @@ a:hover .arrow{transform:translate(3px,-3px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv.pre{opacity:1;transform:none;clip-path:none}html{scroll-behavior:auto}}
+
+/* お知らせ（トップ） */
+.news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:14px 40px;align-items:start;padding-top:clamp(48px,7vw,84px)}
+.news__lb{display:flex;flex-wrap:wrap;gap:6px 14px;padding-top:20px}
+.news ul{border-top:1px solid var(--line)}
+.news li>a,.news li>span{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 28px;padding:18px 0;border-bottom:1px solid var(--line)}
+.news time{flex:0 0 auto;color:var(--mute)}
+.news b{flex:1 1 14em;min-width:0;font-size:15px;font-weight:700}
+.news .arrow{margin-left:auto}
+.news a:hover b{color:var(--accent)}
+@media (max-width:700px){.news{grid-template-columns:minmax(0,1fr)}.news__lb{padding-top:0}.news li>a,.news li>span{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px}.news time{grid-column:1/-1}.news .arrow{margin-left:0}}

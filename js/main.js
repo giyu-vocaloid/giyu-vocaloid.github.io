@@ -131,14 +131,15 @@ R.song = () => {
 };
 
 R.about = () => {
-  const hist = [{ t: "2025", b: "活動開始" }, ...ALL.map(s => ({ t: s.date, b: `「${s.title}」`, n: s.note, h: songURL(s) }))].reverse();
+  const news = (typeof NEWS === "undefined" ? [] : NEWS).filter(n => n.history).map(n => ({ t: n.date, b: n.history, h: n.url, ext: true }));
+  const hist = [{ t: "2025", b: "活動開始" }, ...ALL.map(s => ({ t: s.date, b: `「${s.title}」`, n: s.note, h: songURL(s) })), ...news].sort((a, b) => a.t < b.t ? -1 : a.t > b.t ? 1 : 0).reverse();
   $("main").innerHTML = `${pageHead("—", "About", "Giyu", "").replace("</h1>", `</h1><p class="ph-role mono">Vocaloid P</p>`)}
   <section class="pad" style="padding-bottom:clamp(90px,12vw,150px)">
     <div class="about">
       <div class="rv"><p class="about__text">${esc(SITE.about)}</p>
         ${REQUEST.tools.length ? `<div class="sec__label mono" style="margin-top:48px"><span class="num">Tools</span></div><p style="font-size:14px">${REQUEST.tools.map(esc).join(" / ")}</p>` : ""}</div>
       <div class="rv"><div class="sec__label mono"><span class="num">History</span></div>
-        <ul class="hist">${hist.map(h => `<li><time>${esc(h.t)}</time><div><b>${h.h ? `<a href="${h.h}">${esc(h.b)}</a>` : esc(h.b)}</b>${h.n ? `<small>${esc(h.n)}</small>` : ""}</div></li>`).join("")}</ul></div>
+        <ul class="hist">${hist.map(h => `<li><time>${esc(h.t)}</time><div><b>${h.h ? `<a href="${esc(h.h)}"${h.ext ? ' target="_blank" rel="noopener"' : ""}>${esc(h.b)}</a>` : esc(h.b)}</b>${h.n ? `<small>${esc(h.n)}</small>` : ""}</div></li>`).join("")}</ul></div>
     </div>
   </section>`;
 };

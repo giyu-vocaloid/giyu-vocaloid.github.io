@@ -17,9 +17,10 @@ const SITE = {
 };
 
 /* お知らせ（新しい順。トップページに上から3件まで出ます）
-   url を入れるとリンクになります（空ならリンクなし） */
+   url を入れるとリンクになります（空ならリンクなし）
+   history を入れると About の History にもその言葉で載ります */
 const NEWS = [
-  { date: "2026.12.22", text: "YouTubeチャンネルを開設いたしました！", url: "https://www.youtube.com/@Giyu_music" }
+  { date: "2026.12.22", text: "YouTubeチャンネルを開設いたしました！", url: "https://www.youtube.com/@Giyu_music", history: "YouTubeチャンネル開設" }
 ];
 
 /* 曲（公開が古い順） */
